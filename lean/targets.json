@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f",
-      "source": {
-        "revision": "1ccdd4b5b4449435eedf3b28e65d090e421672a6",
-        "path": "README.md",
-        "sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 172, item 13, the request for an arbitrary positive power bound",
-        "prior_credit": "Conjectures.io reports a kernel-verified proof submitted as JenW1N for the eventual strict bound at every positive exponent."
-      },
       "reading": {
         "en": {
           "statement": "For every real $\\varepsilon>0$, does there exist an integer $N\\ge2$ such that $h(n!)<n^\\varepsilon$ for every integer $n\\ge N$?",
@@ -35,7 +23,43 @@
           "title": "阶乘的互异因子和项数的任意正幂上界",
           "value": "核验阶乘最难表示的目标整数所需的项数，最终是否低于阶乘指标的任一固定正幂。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "自然数最终命题允许把任何阈值提高到至少 2。对 m≥2，t=1 和额外端点 t=m 都恰需一项。m=1 时冻结定义为 0，外部定义为 1。n=3、ε=1/2 时不等式失败，符合题面只要求最终成立。",
+        "correspondence": {
+          "conclusion": "任给正实 ε，可选 N，使所有 n≥N 都有 h(n!)<n^ε。",
+          "correspondence": "外部 practicalH 对 1≤t≤m 取各 t 最少项数的最大值。其子集和见证可缩为实际求和的子集，反向可取该子集本身作为载体，故单项最小值等于实际所需最少因子数。冻结稿的 sInf 给出同时覆盖各 t 的最小项数上限。对 m≥2，额外的 t=m 由 {m} 一项表示，已有 t=1 同样恰需一项，所以两个定义在 n≥2 的 n! 上给出同一数值。 右侧的 ∀ᶠ n in Filter.atTop 在 ℕ 上等价于存在 N₀，使所有 n≥N₀ 都满足严格不等式。取 N=max(2,N₀) 得到冻结稿阈值，反向直接使用冻结稿的 N。去掉真命题 True 的等价包装后，外层仍是对每个正实 ε 各取一个阈值。",
+          "definitions": "m 为正，1≤t<m。每个 t 有自己的互异正因子集合，k 统一约束其项数，h(m) 是可用 k 的最小值。",
+          "hypotheses": "ε>0，n≥N≥2。原刊已给出正阶乘的实用性，保证 h(n!) 有数学定义。",
+          "reviewer": "site-review-bGdNGuJyiasmmw44D5HInwrZKc7-jk1rZfS11iCdgMw",
+          "scope": "本审核覆盖 E18 B 的双语冻结题面、定义、Lean 目标和外部解答归功。1995 年第 13 问还提出一般实用数的双对数界、阶乘的对数幂界，并讨论 champion。它们各有独立的数学陈述。",
+          "source_statement": "1995 年原刊第 172 页第 13 问在 Vose 的平方根界与对数幂猜测之后写道 “I would be very glad to see a proof of h(n!) < n^ε.” 冻结稿将此渐近问题写成显式量词。"
+        },
+        "dependencies": "冻结目标通过 Mathlib 表示阶乘、因子有限集、自然数下确界和实数幂。原刊的阶乘表示结果为定义提供非空性，固定 Conjectures.io 回执提供外部证明和署名证据。",
+        "domains": "m、t、k、N、n 在 Lean 中为自然数。文字中的正性和下界将对应整数限定到同一范围。ε、幂运算和不等式位于实数域。",
+        "evidence": {
+          "audit_sha256": "8d2f7407e9ca7e44443e1eece303bdf208d073bcd979802af777ed2ab3deeed1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "459badd7a4470058ab0b8c0f3e30459ce80162d70db1c33956b2bdc3bfaf54b2"
+        },
+        "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+        "preparer": "site-publication-1ccdd4b5b4449435eedf3b28e65d090e421672a6",
+        "reviewer": "site-review-bGdNGuJyiasmmw44D5HInwrZKc7-jk1rZfS11iCdgMw",
+        "source_sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815",
+        "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the request for an arbitrary positive power bound",
+        "path": "README.md",
+        "prior_credit": "Conjectures.io reports a kernel-verified proof submitted as JenW1N for the eventual strict bound at every positive exponent.",
+        "revision": "1ccdd4b5b4449435eedf3b28e65d090e421672a6",
+        "sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815"
+      },
+      "state": "ready",
+      "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f"
     }
   }
 }
