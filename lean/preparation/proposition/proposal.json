@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, call it practical if every integer $t$ with $1 \\le t < m$ is a sum of distinct positive divisors of $m$.",
+      "id": "practical-en",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For practical $m$, let $h(m)$ be the least nonnegative integer $k$ such that every such $t$ has a representation with at most $k$ summands. The summands may depend on $t$.",
+      "id": "length-en",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, does there exist an integer $N\\ge2$ such that $h(n!)<n^\\varepsilon$ for every integer $n\\ge N$?",
+      "id": "bound-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      (erdos18H n.factorial : ℝ) < (n : ℝ) ^ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正整数 $m$ 若满足每个 $1 \\le t < m$ 的整数 $t$ 都可表示为 $m$ 的互异正因子之和，就称为实用数。",
+      "id": "practical-zh",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对实用数 $m$，令 $h(m)$ 为使每个这样的 $t$ 都有至多 $k$ 项表示的最小非负整数 $k$。各个 $t$ 可以选用不同的因子。",
+      "id": "length-zh",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数 $\\varepsilon>0$，是否都存在整数 $N\\ge2$，使每个整数 $n\\ge N$ 都满足 $h(n!)<n^\\varepsilon$？",
+      "id": "bound-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      (erdos18H n.factorial : ℝ) < (n : ℝ) ^ ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ccdd4b5b4449435eedf3b28e65d090e421672a6",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual manuscript and the Lean target specify the same threshold statement. For each positive real exponent a threshold can be chosen beyond which the worst-case number of distinct divisors needed to represent an integer below the factorial is strictly smaller than that power of the index.",
+      "credit": "Paul Erdős posed the question in item 13 on printed page 172 of his 1995 paper. He credited Srinivasan with the term practical and M. Vose with the square-root bound. Conjectures.io credits JenW1N with the Lean-kernel-verified proof of the eventual strict bound for every positive real exponent.",
+      "motivation": "Erdős used the number of distinct divisors needed to represent each integer below a factorial to ask how slowly the worst representation length could grow. He recorded Vose’s square-root bound before asking for a bound by every positive power of the factorial index.",
+      "statement": "For every real $\\varepsilon>0$, does there exist an integer $N\\ge2$ such that $h(n!)<n^\\varepsilon$ for every integer $n\\ge N$?",
+      "title": "A subpolynomial bound for the divisor-sum length of factorials"
+    },
+    "zh": {
+      "contribution": "双语题面和 Lean 目标给出了同一阈值命题。每取一个正实指数，均可选取一个阈值，使阈值以后的每个阶乘中最难表示的目标整数所需的互异因子项数，都严格低于阶乘指标的该正幂。",
+      "credit": "Paul Erdős 在 1995 年原刊第 172 页第 13 问提出该问题，将实用数一名归给 Srinivasan，并将平方根量级上界归给 M. Vose。Conjectures.io 将每个正实指数下最终严格上界的 Lean 内核核验通过解答归于 JenW1N。",
+      "motivation": "Erdős 考察阶乘以下各整数用互异因子表示时各自所需的最少项数，并取其中的最大值。他列出 Vose 的平方根量级上界，随后问这个最大值最终能否低于阶乘指标的任意固定正幂。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否都存在整数 $N\\ge2$，使每个整数 $n\\ge N$ 都满足 $h(n!)<n^\\varepsilon$？",
+      "title": "阶乘的互异因子和项数的任意正幂上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124011-9C3F-FactorialDivisorSumCountIsSubpolynomial",
+  "review_scope": {
+    "boundary_cases": "自然数最终命题允许把任何阈值提高到至少 2。对 m≥2，t=1 和额外端点 t=m 都恰需一项。m=1 时冻结定义为 0，外部定义为 1。n=3、ε=1/2 时不等式失败，符合题面只要求最终成立。",
+    "correspondence": {
+      "conclusion": "任给正实 ε，可选 N，使所有 n≥N 都有 h(n!)<n^ε。",
+      "correspondence": "外部 practicalH 对 1≤t≤m 取各 t 最少项数的最大值。其子集和见证可缩为实际求和的子集，反向可取该子集本身作为载体，故单项最小值等于实际所需最少因子数。冻结稿的 sInf 给出同时覆盖各 t 的最小项数上限。对 m≥2，额外的 t=m 由 {m} 一项表示，已有 t=1 同样恰需一项，所以两个定义在 n≥2 的 n! 上给出同一数值。 右侧的 ∀ᶠ n in Filter.atTop 在 ℕ 上等价于存在 N₀，使所有 n≥N₀ 都满足严格不等式。取 N=max(2,N₀) 得到冻结稿阈值，反向直接使用冻结稿的 N。去掉真命题 True 的等价包装后，外层仍是对每个正实 ε 各取一个阈值。",
+      "definitions": "m 为正，1≤t<m。每个 t 有自己的互异正因子集合，k 统一约束其项数，h(m) 是可用 k 的最小值。",
+      "hypotheses": "ε>0，n≥N≥2。原刊已给出正阶乘的实用性，保证 h(n!) 有数学定义。",
+      "reviewer": "site-review-bGdNGuJyiasmmw44D5HInwrZKc7-jk1rZfS11iCdgMw",
+      "scope": "本审核覆盖 E18 B 的双语冻结题面、定义、Lean 目标和外部解答归功。1995 年第 13 问还提出一般实用数的双对数界、阶乘的对数幂界，并讨论 champion。它们各有独立的数学陈述。",
+      "source_statement": "1995 年原刊第 172 页第 13 问在 Vose 的平方根界与对数幂猜测之后写道 “I would be very glad to see a proof of h(n!) < n^ε.” 冻结稿将此渐近问题写成显式量词。"
+    },
+    "dependencies": "冻结目标通过 Mathlib 表示阶乘、因子有限集、自然数下确界和实数幂。原刊的阶乘表示结果为定义提供非空性，固定 Conjectures.io 回执提供外部证明和署名证据。",
+    "domains": "m、t、k、N、n 在 Lean 中为自然数。文字中的正性和下界将对应整数限定到同一范围。ε、幂运算和不等式位于实数域。",
+    "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+    "preparer": "site-publication-1ccdd4b5b4449435eedf3b28e65d090e421672a6",
+    "reviewer": "site-review-bGdNGuJyiasmmw44D5HInwrZKc7-jk1rZfS11iCdgMw",
+    "source_sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815",
+    "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 172, item 13, the request for an arbitrary positive power bound",
+    "path": "README.md",
+    "prior_credit": "Conjectures.io reports a kernel-verified proof submitted as JenW1N for the eventual strict bound at every positive exponent.",
+    "revision": "1ccdd4b5b4449435eedf3b28e65d090e421672a6",
+    "sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815"
+  },
+  "source_digest": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815",
+  "sources": {
+    "README.md": {
+      "sha256": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      (erdos18H n.factorial : ℝ) < (n : ℝ) ^ ε\n",
+    "state": "preparing",
+    "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f"
+  },
+  "target_id": "proposition"
+}

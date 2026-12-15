@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "覆盖区间排除 0 与 m。m=1 时区间为空，符合冻结稿定义。",
+      "clause": "practical-en",
+      "conclusion": "存在某个 k 使 erdos18Covers m k 成立，恰等价于每个 1≤t<m 都有互异正因子和表示。由逐个表示可统一取 k=m.divisors.card。",
+      "definitions": "有限集合排除重复项。D ⊆ m.divisors 表示 D 中的每项是 m 的正因子，D.sum id = t 指定和。",
+      "dependencies": "Mathlib 的 Nat.divisors 和 Finset 解释因子、集合、项数与求和。",
+      "hypotheses": "文字定义的宿主 m 为正，应用域 m=n! 由阶乘正性满足。",
+      "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+      "quantifiers": "对每个满足 0<t<m 的自然数 t，可以各自选一个 Finset ℕ。覆盖条件中的 k 是统一上限。",
+      "scope_and_credit": "Erdős 在 1995 年第 172 页第 13 问给出覆盖定义，并将 practical 一名归给 Srinivasan。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结定义给 h(1)=0。外部闭区间定义给 practicalH 1=1。对 m≥2，已覆盖的 t=1 和额外端点 t=m 都恰需一项。",
+      "clause": "length-en",
+      "conclusion": "在实用数上取各 t 最少项数的统一上限，再将该上限最小化，得到冻结稿的 h(m)。",
+      "definitions": "D.card ≤ k 表示至多 k 项，sInf {k : ℕ | erdos18Covers m k} 取最小非负覆盖上限。",
+      "dependencies": "ℕ 上的 sInf 在覆盖上限集合非空时给出最小元素。外部形式化通过 Finset.sup 和逐 t 的 sInf 得到同一覆盖上限。",
+      "hypotheses": "数学解释用于实用数。阶乘的实用性由原刊已有结果保证。",
+      "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+      "quantifiers": "先固定全局项数上限 k，再遍历每个 0<t<m 的 t。表示见证 D 在 t 的量词内。",
+      "scope_and_credit": "最小覆盖上限来自 Erdős 的第 13 问。外部回执以 Erdos18.practicalH 表示该阶乘量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n=3 时 h(6)=2，因为 4 至少需要两项，且 1 至 5 都可用至多两项表示。ε=1/2 时 2>√3，具体说明最终量词的作用。N≥2 也避开 h(1) 的端点差异。",
+      "clause": "bound-en",
+      "conclusion": "对每个符合范围的 n，实数中的 h(n!) 严格小于以阶乘指标 n 为底的 n^ε。",
+      "definitions": "外部 practicalH 对 1≤t≤m 取各 t 最少项数的最大值。其子集和见证可缩为实际求和的子集，反向可取该子集本身作为载体，故单项最小值等于实际所需最少因子数。冻结稿的 sInf 给出同时覆盖各 t 的最小项数上限。对 m≥2，额外的 t=m 由 {m} 一项表示，已有 t=1 同样恰需一项，所以两个定义在 n≥2 的 n! 上给出同一数值。",
+      "dependencies": "冻结稿使用 Mathlib 的阶乘、自然数到实数转换与实数幂。固定外部回执核验 Bounty.target，其目标类型对应 Erdos18.erdos_18b。",
+      "hypotheses": "ε 是正实数，N、n 是自然数，N≥2 且所涉 n≥N。阶乘的实用性保证 h(n!) 的最小值取自非空集合。",
+      "nonvacuity": "任意自然数阈值以上都有自然数，n! 的表示和最小上限由阶乘实用性保证。",
+      "quantifiers": "右侧的 ∀ᶠ n in Filter.atTop 在 ℕ 上等价于存在 N₀，使所有 n≥N₀ 都满足严格不等式。取 N=max(2,N₀) 得到冻结稿阈值，反向直接使用冻结稿的 N。去掉真命题 True 的等价包装后，外层仍是对每个正实 ε 各取一个阈值。",
+      "scope_and_credit": "范围是 Erdős 第 13 问请求的阶乘任意正幂界。Conjectures.io 将这项结论的核验通过解答归于 JenW1N。第 13 问也另行陈述一般实用数的双对数问题和阶乘的对数幂问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "覆盖区间排除 0 与 m。m=1 时区间为空，符合冻结稿定义。",
+      "clause": "practical-zh",
+      "conclusion": "存在某个 k 使 erdos18Covers m k 成立，恰等价于每个 1≤t<m 都有互异正因子和表示。由逐个表示可统一取 k=m.divisors.card。",
+      "definitions": "有限集合排除重复项。D ⊆ m.divisors 表示 D 中的每项是 m 的正因子，D.sum id = t 指定和。",
+      "dependencies": "Mathlib 的 Nat.divisors 和 Finset 解释因子、集合、项数与求和。",
+      "hypotheses": "文字定义的宿主 m 为正，应用域 m=n! 由阶乘正性满足。",
+      "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+      "quantifiers": "对每个满足 0<t<m 的自然数 t，可以各自选一个 Finset ℕ。覆盖条件中的 k 是统一上限。",
+      "scope_and_credit": "Erdős 在 1995 年第 172 页第 13 问给出覆盖定义，并将 practical 一名归给 Srinivasan。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结定义给 h(1)=0。外部闭区间定义给 practicalH 1=1。对 m≥2，已覆盖的 t=1 和额外端点 t=m 都恰需一项。",
+      "clause": "length-zh",
+      "conclusion": "在实用数上取各 t 最少项数的统一上限，再将该上限最小化，得到冻结稿的 h(m)。",
+      "definitions": "D.card ≤ k 表示至多 k 项，sInf {k : ℕ | erdos18Covers m k} 取最小非负覆盖上限。",
+      "dependencies": "ℕ 上的 sInf 在覆盖上限集合非空时给出最小元素。外部形式化通过 Finset.sup 和逐 t 的 sInf 得到同一覆盖上限。",
+      "hypotheses": "数学解释用于实用数。阶乘的实用性由原刊已有结果保证。",
+      "nonvacuity": "Erdős 在第 13 问回顾了阶乘的互异因子和表示。对每个正的阶乘 m=n!，实用性保证每个 1≤t<m 都有表示，统一上限可取 m.divisors.card，因而 sInf 的集合非空。",
+      "quantifiers": "先固定全局项数上限 k，再遍历每个 0<t<m 的 t。表示见证 D 在 t 的量词内。",
+      "scope_and_credit": "最小覆盖上限来自 Erdős 的第 13 问。外部回执以 Erdos18.practicalH 表示该阶乘量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n=3 时 h(6)=2，因为 4 至少需要两项，且 1 至 5 都可用至多两项表示。ε=1/2 时 2>√3，具体说明最终量词的作用。N≥2 也避开 h(1) 的端点差异。",
+      "clause": "bound-zh",
+      "conclusion": "对每个符合范围的 n，实数中的 h(n!) 严格小于以阶乘指标 n 为底的 n^ε。",
+      "definitions": "外部 practicalH 对 1≤t≤m 取各 t 最少项数的最大值。其子集和见证可缩为实际求和的子集，反向可取该子集本身作为载体，故单项最小值等于实际所需最少因子数。冻结稿的 sInf 给出同时覆盖各 t 的最小项数上限。对 m≥2，额外的 t=m 由 {m} 一项表示，已有 t=1 同样恰需一项，所以两个定义在 n≥2 的 n! 上给出同一数值。",
+      "dependencies": "冻结稿使用 Mathlib 的阶乘、自然数到实数转换与实数幂。固定外部回执核验 Bounty.target，其目标类型对应 Erdos18.erdos_18b。",
+      "hypotheses": "ε 是正实数，N、n 是自然数，N≥2 且所涉 n≥N。阶乘的实用性保证 h(n!) 的最小值取自非空集合。",
+      "nonvacuity": "任意自然数阈值以上都有自然数，n! 的表示和最小上限由阶乘实用性保证。",
+      "quantifiers": "右侧的 ∀ᶠ n in Filter.atTop 在 ℕ 上等价于存在 N₀，使所有 n≥N₀ 都满足严格不等式。取 N=max(2,N₀) 得到冻结稿阈值，反向直接使用冻结稿的 N。去掉真命题 True 的等价包装后，外层仍是对每个正实 ε 各取一个阈值。",
+      "scope_and_credit": "范围是 Erdős 第 13 问请求的阶乘任意正幂界。Conjectures.io 将这项结论的核验通过解答归于 JenW1N。第 13 问也另行陈述一般实用数的双对数问题和阶乘的对数幂问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "459badd7a4470058ab0b8c0f3e30459ce80162d70db1c33956b2bdc3bfaf54b2",
+  "repository": "lean4human/L4H-20261215-124011-9C3F-FactorialDivisorSumCountIsSubpolynomial",
+  "reviewer_operation": "site-review-bGdNGuJyiasmmw44D5HInwrZKc7-jk1rZfS11iCdgMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 13 问首段给出阶乘的互异因子和表示、h 的最小统一上限及请求的严格任意正幂界。早期 Er81h-02 扫描使用 1≤t≤m 的 S(m)，提到阶乘线性界，并将双对数界写成另一个无穷多整数问题 (1.3)。B 的精确原文定位由 1995 年第 172 页第 13 问支持。Conjectures.io 固定回执列出的原样类型为 True ↔ ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ↑(Erdos18.practicalH n.factorial) < ↑n ^ ε。右侧的 ∀ᶠ n in Filter.atTop 在 ℕ 上等价于存在 N₀，使所有 n≥N₀ 都满足严格不等式。取 N=max(2,N₀) 得到冻结稿阈值，反向直接使用冻结稿的 N。去掉真命题 True 的等价包装后，外层仍是对每个正实 ε 各取一个阈值。 外部 practicalH 对 1≤t≤m 取各 t 最少项数的最大值。其子集和见证可缩为实际求和的子集，反向可取该子集本身作为载体，故单项最小值等于实际所需最少因子数。冻结稿的 sInf 给出同时覆盖各 t 的最小项数上限。对 m≥2，额外的 t=m 由 {m} 一项表示，已有 t=1 同样恰需一项，所以两个定义在 n≥2 的 n! 上给出同一数值。 回执以及公开解答中以 rfl 核对的 exact_target_type 一致。回执报告固定目标的 Lean 内核通过，并将解答归于 JenW1N。",
+  "source_digest": "f69004b63fb9e45326b63294fed3509faa0bc06ed61486ad0d311b9f39d18815",
+  "target_id": "proposition"
+}
