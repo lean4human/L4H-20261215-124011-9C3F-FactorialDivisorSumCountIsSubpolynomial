@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-124011-9C3F-FactorialDivisorSumCountIsSubpolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "36586b258881449847e59129332907b153e1f07509952c0bbec1fa556753d24f",
+      "source": {
+        "revision": "ca20083e4a5fa47fea3126ba7b9847330b51e74d",
+        "path": "README.md",
+        "sha256": "f4966c5fa391eb451051b691c5a77df71b2995d80d14941e6d3e79083d87719c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the request for an arbitrary positive power bound",
+        "prior_credit": "Conjectures.io reports a kernel-verified proof submitted as JenW1N for the eventual strict bound at every positive exponent."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\varepsilon>0$, does there exist an integer $N\\ge2$ such that $h(n!)<n^\\varepsilon$ for every integer $n\\ge N$?",
+          "title": "A subpolynomial bound for the divisor-sum length of factorials",
+          "value": "Tests whether the worst representation length for factorials eventually falls below every fixed positive power of the factorial index."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\varepsilon>0$，是否都存在整数 $N\\ge2$，使每个整数 $n\\ge N$ 都满足 $h(n!)<n^\\varepsilon$？",
+          "title": "阶乘的互异因子和项数的任意正幂上界",
+          "value": "核验阶乘最难表示的目标整数所需的项数，最终是否低于阶乘指标的任一固定正幂。"
+        }
+      }
+    }
+  }
 }
